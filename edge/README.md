@@ -1,5 +1,7 @@
 # Edge AI SoC
 
+[Run a trained Iris classifier](trained/README.md) or follow the two-model synthetic test below.
+
 [System RTL](edge_soc.sv) · [DMA adapter](model_dma.sv) · [Firmware](firmware.S) · [Reference model](sim/generate.py) · [System test](sim/system_tb.sv) · [Captured output](output.txt)
 
 The processor runs real RV32I firmware from an external combinational ROM. Firmware stages two different models in SRAM, starts Pravaha, polls completion and launches eight feature vectors per model. Each inference produces four signed byte scores. Firmware writes the packed scores to APB RAM, reads them back and publishes the result on GPIO. It also starts the timer and clears its pending interrupt before EBREAK.
@@ -55,7 +57,7 @@ The adapter supports one Pravaha channel, fixed 72-byte uploads and aligned incr
 
 The main simulation checked **36 model words, 4 write bursts, 16 network results and 16 GPIO writes**. It observed 276 stalled cycles and reached the halt check at cycle 1,017. Each model includes zero and signed-limit inputs. The [error regression](sim/errors_tb.sv) checks an early inference, a read-only APB write, an unmapped access and reset recovery. The workloads use deterministic synthetic weights, so these tests establish arithmetic and integration behavior without claiming trained-model accuracy.
 
-[Xilinx 7-series synthesis](xc7.txt) estimated 5,194 logic cells and four DSP48E1 blocks with Yosys 0.52. The estimate excludes ROM and I/O pads. No physical timing or board validation has been performed.
+[Xilinx 7-series synthesis](xc7.txt) estimated 5,177 logic cells and four DSP48E1 blocks with Yosys 0.52. The estimate excludes ROM and I/O pads. No physical timing or board validation has been performed.
 
 ## Source snapshots
 

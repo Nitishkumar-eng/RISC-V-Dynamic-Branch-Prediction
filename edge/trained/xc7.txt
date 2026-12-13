@@ -1,0 +1,345 @@
+Found and reported 0 problems.
+
+14. Printing statistics.
+
+=== $paramod$2dfba5cc46e7e28c741dea69b56030fdae296c70\pravaha_dma ===
+
+   Number of wires:                419
+   Number of wire bits:           2179
+   Number of public wires:          60
+   Number of public wire bits:     554
+   Number of ports:                 34
+   Number of port bits:            276
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                797
+     CARRY4                         69
+     FDRE                          181
+     FDSE                            2
+     INV                           190
+     LUT2                           84
+     LUT3                          107
+     LUT4                           27
+     LUT5                           14
+     LUT6                          100
+     MUXF7                          12
+     MUXF8                           5
+     RAM32M                          6
+
+   Estimated number of LCs:        248
+
+=== $paramod\core\STALLABLE=s32'00000000000000000000000000000001 ===
+
+   Number of wires:               2940
+   Number of wire bits:          10080
+   Number of public wires:          87
+   Number of public wire bits:    1855
+   Number of ports:                 24
+   Number of port bits:            313
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5563
+     CARRY4                        103
+     FDRE                         1335
+     INV                             2
+     LUT1                          325
+     LUT2                          388
+     LUT3                          538
+     LUT4                          264
+     LUT5                          253
+     LUT6                         1301
+     MUXF7                         756
+     MUXF8                         296
+     predictor                       1
+     tournament                      1
+
+   Estimated number of LCs:       2356
+
+=== bridge ===
+
+   Number of wires:                257
+   Number of wire bits:            590
+   Number of public wires:          44
+   Number of public wire bits:     377
+   Number of ports:                 32
+   Number of port bits:            263
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                441
+     FDCE                          151
+     INV                           151
+     LUT2                           39
+     LUT3                           72
+     LUT4                           12
+     LUT5                            2
+     LUT6                            5
+     MUXF7                           6
+     MUXF8                           3
+
+   Estimated number of LCs:         91
+
+=== edge_demo ===
+
+   Number of wires:                201
+   Number of wire bits:            595
+   Number of public wires:          14
+   Number of public wire bits:     107
+   Number of ports:                  7
+   Number of port bits:             17
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                279
+     BUFG                            1
+     CARRY4                          7
+     FDRE                           33
+     INV                             2
+     LUT2                           17
+     LUT3                            4
+     LUT4                           13
+     LUT5                           42
+     LUT6                          117
+     MUXF7                          36
+     MUXF8                           6
+     edge_soc                        1
+
+   Estimated number of LCs:        176
+
+=== edge_soc ===
+
+   Number of wires:                209
+   Number of wire bits:           1021
+   Number of public wires:          48
+   Number of public wire bits:     429
+   Number of ports:                 11
+   Number of port bits:            166
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                232
+     $paramod\core\STALLABLE=s32'00000000000000000000000000000001      1
+     FDRE                           40
+     INV                             2
+     LUT1                            4
+     LUT2                           17
+     LUT3                           33
+     LUT4                            5
+     LUT5                           10
+     LUT6                           55
+     MUXF7                          48
+     MUXF8                           6
+     RAM32M                          8
+     int8_network                    1
+     model_dma                       1
+     soc_top                         1
+
+   Estimated number of LCs:        103
+
+=== int8_accel ===
+
+   Number of wires:                595
+   Number of wire bits:           4381
+   Number of public wires:          49
+   Number of public wire bits:     840
+   Number of ports:                 13
+   Number of port bits:            213
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1839
+     CARRY4                        130
+     DSP48E1                         4
+     FDRE                          302
+     FDSE                            1
+     INV                           303
+     LUT2                          242
+     LUT3                          337
+     LUT4                           73
+     LUT5                           69
+     LUT6                          342
+     MUXF7                          33
+     MUXF8                           3
+
+   Estimated number of LCs:        821
+
+=== int8_network ===
+
+   Number of wires:                159
+   Number of wire bits:            693
+   Number of public wires:          27
+   Number of public wire bits:     364
+   Number of ports:                 11
+   Number of port bits:            104
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                184
+     CARRY4                          5
+     FDRE                           45
+     INV                            35
+     LUT2                            7
+     LUT3                           36
+     LUT4                            3
+     LUT5                            5
+     LUT6                           15
+     RAM32M                         32
+     int8_accel                      1
+
+   Estimated number of LCs:         59
+
+=== model_dma ===
+
+   Number of wires:                262
+   Number of wire bits:            980
+   Number of public wires:          33
+   Number of public wire bits:     259
+   Number of ports:                 11
+   Number of port bits:             77
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                364
+     $paramod$2dfba5cc46e7e28c741dea69b56030fdae296c70\pravaha_dma      1
+     CARRY4                         26
+     FDRE                           89
+     INV                            72
+     LUT1                           15
+     LUT2                           16
+     LUT3                           42
+     LUT4                            5
+     LUT5                            3
+     LUT6                           67
+     MUXF7                          20
+     MUXF8                           8
+
+   Estimated number of LCs:        117
+
+=== predictor ===
+
+   Number of wires:                246
+   Number of wire bits:            808
+   Number of public wires:          72
+   Number of public wire bits:     203
+   Number of ports:                  7
+   Number of port bits:             69
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                374
+     FDRE                           64
+     FDSE                           64
+     LUT2                           65
+     LUT3                           20
+     LUT4                           14
+     LUT5                           24
+     LUT6                          114
+     MUXF7                           8
+     MUXF8                           1
+
+   Estimated number of LCs:        188
+
+=== soc_top ===
+
+   Number of wires:                388
+   Number of wire bits:           1373
+   Number of public wires:          86
+   Number of public wire bits:     634
+   Number of ports:                 25
+   Number of port bits:            251
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                653
+     CARRY4                         10
+     FDCE                          134
+     FDRE                           32
+     INV                           165
+     LUT2                           12
+     LUT3                          101
+     LUT4                           14
+     LUT5                           64
+     LUT6                           81
+     MUXF7                           5
+     MUXF8                           2
+     RAM64X1S                       32
+     bridge                          1
+
+   Estimated number of LCs:        260
+
+=== tournament ===
+
+   Number of wires:               1283
+   Number of wire bits:           2233
+   Number of public wires:         333
+   Number of public wire bits:     747
+   Number of ports:                 10
+   Number of port bits:             90
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1899
+     FDRE                          328
+     FDSE                          320
+     LUT1                            2
+     LUT2                           68
+     LUT3                          346
+     LUT4                           58
+     LUT5                           26
+     LUT6                          475
+     MUXF7                         204
+     MUXF8                          72
+
+   Estimated number of LCs:        905
+
+=== design hierarchy ===
+
+   edge_demo                         1
+     edge_soc                        1
+       $paramod\core\STALLABLE=s32'00000000000000000000000000000001      1
+         predictor                   1
+         tournament                  1
+       int8_network                  1
+         int8_accel                  1
+       model_dma                     1
+         $paramod$2dfba5cc46e7e28c741dea69b56030fdae296c70\pravaha_dma      1
+       soc_top                       1
+         bridge                      1
+
+   Number of wires:               6959
+   Number of wire bits:          24933
+   Number of public wires:         853
+   Number of public wire bits:    6369
+   Number of ports:                185
+   Number of port bits:           1839
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              12615
+     BUFG                            1
+     CARRY4                        350
+     DSP48E1                         4
+     FDCE                          285
+     FDRE                         2449
+     FDSE                          387
+     INV                           922
+     LUT1                          346
+     LUT2                          955
+     LUT3                         1636
+     LUT4                          488
+     LUT5                          512
+     LUT6                         2672
+     MUXF7                        1128
+     MUXF8                         402
+     RAM32M                         46
+     RAM64X1S                       32
+
+   Estimated number of LCs:       5308
+
+15. Executing JSON backend.
+
+End of script. Logfile hash: 88471d42ae, CPU: user 26.35s system 1.07s, MEM: 379.74 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 18% 1x abc (6 sec), 18% 8x techmap (5 sec), ...

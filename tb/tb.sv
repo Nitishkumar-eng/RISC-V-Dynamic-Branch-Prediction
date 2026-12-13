@@ -33,7 +33,7 @@ module tb #(parameter DYNAMIC=1);
     reg [1:0] flush=0;
     always @(posedge clk) if (!reset) begin
         cycle=cycle+1;
-        if (cycle>50000) $fatal(1,"timeout");
+        if (cycle>100000) $fatal(1,"timeout");
         if (dut.regs[0] !== 0) $fatal(1,"x0");
         if (flush!=0 && (retire || fault)) $fatal(1,"wrong path");
         flush<=redirect ? 2 : flush!=0 ? flush-1 : 0;

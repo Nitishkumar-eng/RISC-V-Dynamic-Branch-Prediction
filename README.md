@@ -8,6 +8,14 @@ A three-stage SystemVerilog core executes RV32I integer programs. The same binar
 
 [Core RTL](rtl/core.sv) · [Tournament predictor](rtl/tournament.sv) · [Bimodal table](rtl/predictor.sv) · [Differential checker](tb/check.py) · [All results](docs/results.md) · [XC7 mapping](docs/xc7.txt)
 
+## Trained inference and application workloads
+
+[INT8 Iris demo](edge/trained/README.md) · [Application benchmarks](docs/workloads.md) · [Assembly sources](workloads)
+
+The [self-test top](edge/trained/board.sv) runs firmware that uploads a quantized classifier and processes 30 held-out samples. The simulation compares packed GPIO scores against an integer model. The testbench reports 30/30 exact vectors and 30/30 correct classifications on this split.
+
+CRC-32, a moving-average filter and insertion sort add 53,304 instructions and 15,696 conditional branches per mode. Final memory contents are checked against Python in addition to per-instruction differential comparison. The hybrid predictor uses 58,509 cycles versus 59,563 for bimodal and 75,045 for static prediction. The filter saves 1,002 cycles versus bimodal. Sorting costs two extra cycles. The three application kernels are reported separately to keep the original benchmark comparable.
+
 ## What the predictor changes
 
 All three configurations predict the direct JAL target and use fall-through for JALR. The comparison changes only conditional branch prediction. Each of the 17 programs starts from reset and executes the same binary in all three configurations.
@@ -52,7 +60,7 @@ python3 -m venv .venv
 python -m pip install -r requirements.txt
 make test
 make benchmark-area
-make edge edge-check edge-synth
+make trained edge-check edge-synth demo-synth
 gtkwave build/loop-hybrid.vcd  # optional, requires GTKWave
 ```
 

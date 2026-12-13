@@ -95,6 +95,19 @@ def verify(source, code, mode, stop):
             if name == 'loop':
                 assert int.from_bytes(cpu.mem_read(0x10000,4),'little') == 5050
                 assert misses == (99 if mode=='static' else 2)
+            if name=='crc32':
+                import zlib
+                assert int.from_bytes(cpu.mem_read(0x10000,4),'little')==zlib.crc32(bytes(range(256))*2)
+            if name=='sort':
+                x,values=7,[]
+                for _ in range(64):
+                    x=(x*33+13)&0xffffffff
+                    values.append(x)
+                assert list(struct.unpack('<64I',cpu.mem_read(0x10000,256)))==sorted(values)
+            if name=='filter':
+                samples=[(11+i*37+128)%256-128 for i in range(512)]
+                expected=bytes((sum(samples[i:i+8])//8)&255 for i in range(505))
+                assert cpu.mem_read(0x10400,len(expected))==expected
             return count, branches, misses, cycles
         cycle,pc,ir,npc,rd,val,load,mask,addr,data,branch,miss,redirect,effective = (
             int(x,16) for x in line.split())

@@ -5,17 +5,16 @@ permissions:
 jobs:
   regression:
     runs-on: ubuntu-24.04
+    container: debian:trixie
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: sudo apt-get update && sudo apt-get install -y iverilog yosys binutils-riscv64-unknown-elf
-      - run: python -m pip install -r requirements.txt
+      - run: apt-get update && apt-get install -y make python3 git iverilog yosys=0.52-2 binutils-riscv64-unknown-elf python3-pip ca-certificates
+      - run: python3 -m pip install --break-system-packages -r requirements.txt
       - run: make test
       - run: cat build/results.md >> "$GITHUB_STEP_SUMMARY"
-      - run: make edge edge-check
+      - run: cat build/workloads.md >> "$GITHUB_STEP_SUMMARY"
+      - run: make trained edge-check demo-synth
       - run: make benchmark-area edge-synth
       - uses: actions/upload-artifact@v4
         if: always()

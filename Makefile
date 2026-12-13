@@ -9,6 +9,7 @@ test:
 	iverilog -g2012 -Wall -s tb -o build/dynamic rtl/*.sv tb/tb.sv
 	iverilog -g2012 -Wall -s tb -Ptb.DYNAMIC=0 -o build/static rtl/*.sv tb/tb.sv
 	python3 tb/check.py
+	python3 tb/workloads.py
 	python3 tb/plot.py
 
 YOSYS ?= yosys
@@ -44,3 +45,14 @@ benchmark-area: synth
 edge-synth:
 	mkdir -p build
 	$(YOSYS) -ql build/edge-synth.log -p 'read_verilog -sv rtl/*.sv edge/ip/*.sv edge/*.sv; synth_xilinx -family xc7 -top edge_soc -noiopad; check -assert; stat -tech xilinx; write_json build/edge.json'
+
+.PHONY: trained
+trained: edge
+	python3 edge/trained/export.py
+	iverilog -g2012 -s demo_tb -o build/demo rtl/*.sv edge/ip/*.sv edge/*.sv edge/trained/*.sv
+	vvp build/demo >build/iris.log || { cat build/iris.log; exit 1; }
+	tail -3 build/iris.log
+
+.PHONY: demo-synth
+demo-synth: trained
+	$(YOSYS) -ql build/demo-synth.log -p 'read_verilog -sv rtl/*.sv edge/ip/*.sv edge/*.sv edge/trained/board.sv; synth_xilinx -family xc7 -top edge_demo -noiopad; check -assert; stat -tech xilinx; write_json build/demo.json'

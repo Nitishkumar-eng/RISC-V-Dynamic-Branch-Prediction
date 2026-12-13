@@ -6,6 +6,7 @@ module errors_tb;
     always #5 clk=~clk;
     wire [31:0] pc,gpio_out,gpio_oe;
     wire irq,halted,bus_error;
+    wire score_strobe;
     wire [31:0] gpio_in=0;
     reg [31:0] insn;
     integer test;

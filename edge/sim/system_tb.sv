@@ -4,6 +4,7 @@ module system_tb;
     always #5 clk=~clk;
     wire [31:0] pc,gpio_out,gpio_oe;
     wire irq,halted,bus_error;
+    wire score_strobe;
     reg [31:0] rom[0:1023], expected[0:15], model[0:35];
     wire [31:0] insn=pc<4096 ? rom[pc[11:2]] : 0;
     wire [31:0] gpio_in=0;

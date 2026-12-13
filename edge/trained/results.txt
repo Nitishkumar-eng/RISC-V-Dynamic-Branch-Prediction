@@ -1,0 +1,33 @@
+VCD info: dumpfile build/iris.vcd opened for output.
+item=0 scores=00eef718 predicted=0 label=0
+item=1 scores=000a06ef predicted=2 label=2
+item=2 scores=00f30efd predicted=1 label=1
+item=3 scores=00f310fb predicted=1 label=1
+item=4 scores=00eef51b predicted=0 label=0
+item=5 scores=00fb12f0 predicted=1 label=1
+item=6 scores=00edf21f predicted=0 label=0
+item=7 scores=00effa15 predicted=0 label=0
+item=8 scores=0012feee predicted=2 label=2
+item=9 scores=00fd0ef3 predicted=1 label=1
+item=10 scores=001bf6ed predicted=2 label=2
+item=11 scores=0017faee predicted=2 label=2
+item=12 scores=001ff2ed predicted=2 label=2
+item=13 scores=00f815f0 predicted=1 label=1
+item=14 scores=00eef719 predicted=0 label=0
+item=15 scores=00eef818 predicted=0 label=0
+item=16 scores=00eef51b predicted=0 label=0
+item=17 scores=00f414f6 predicted=1 label=1
+item=18 scores=00fb12f0 predicted=1 label=1
+item=19 scores=000906ef predicted=2 label=2
+item=20 scores=00eef719 predicted=0 label=0
+item=21 scores=0021f0ed predicted=2 label=2
+item=22 scores=00f815f0 predicted=1 label=1
+item=23 scores=000c03ef predicted=2 label=2
+item=24 scores=0021f0ed predicted=2 label=2
+item=25 scores=00050aef predicted=1 label=1
+item=26 scores=00f617f1 predicted=1 label=1
+item=27 scores=00eff916 predicted=0 label=0
+item=28 scores=0012feee predicted=2 label=2
+item=29 scores=00eef818 predicted=0 label=0
+PASS scores=30/30 classifications=30/30
+edge/trained/demo_tb.sv:21: $finish called at 15920000 (1ps)

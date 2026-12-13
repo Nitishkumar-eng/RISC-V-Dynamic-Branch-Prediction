@@ -6,6 +6,7 @@ module edge_soc(
     input wire [31:0] insn, gpio_in,
     output wire [31:0] gpio_out, gpio_oe,
     output wire irq, halted,
+    output wire score_strobe,
     output reg bus_error
 );
     wire [31:0] addr, wdata, rdata;
@@ -23,6 +24,7 @@ module edge_soc(
     wire [31:0] apb_data;
     wire write_apb=req && apb && wr;
     wire read_apb=req && apb && !wr;
+    assign score_strobe=write_apb && bv && bresp==0 && addr==32'h40000000;
     soc_top peripherals(.clk(clk),.resetn(!reset),
         .awaddr(addr),.araddr(addr),.awprot(3'd0),.arprot(3'd0),
         .awvalid(write_apb && !aw_sent),.awready(awready),
