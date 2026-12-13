@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 430" width="1140" height="430">
+<rect width="100%" height="100%" fill="#101c30"/>
+<g fill="#e5efff" font-family="monospace" font-size="17">
+<text x="22" y="35" font-size="23" font-weight="bold">Memory and control flow   /   speculative stores suppressed</text>
+<text x="22" y="96">Cycle</text>
+<rect x="317" y="48" width="80" height="370" fill="#70efd0" opacity=".16"/>
+<text x="357.0" y="68" fill="#70efd0" text-anchor="middle">SB</text>
+<rect x="397" y="48" width="80" height="370" fill="#ffc48a" opacity=".16"/>
+<text x="437.0" y="68" fill="#ffc48a" text-anchor="middle">BEQ</text>
+<rect x="477" y="48" width="160" height="370" fill="#95c6ff" opacity=".16"/>
+<text x="557.0" y="68" fill="#95c6ff" text-anchor="middle">Flush</text>
+<rect x="637" y="48" width="80" height="370" fill="#70efd0" opacity=".16"/>
+<text x="677.0" y="68" fill="#70efd0" text-anchor="middle">JAL</text>
+<rect x="877" y="48" width="80" height="370" fill="#ffc48a" opacity=".16"/>
+<text x="917.0" y="68" fill="#ffc48a" text-anchor="middle">JALR</text>
+<rect x="957" y="48" width="160" height="370" fill="#95c6ff" opacity=".16"/>
+<text x="1037.0" y="68" fill="#95c6ff" text-anchor="middle">Flush</text>
+<path d="M157 78V416" stroke="#42516c"/>
+<text x="197" y="96" text-anchor="middle">11</text>
+<path d="M237 78V416" stroke="#42516c"/>
+<text x="277" y="96" text-anchor="middle">12</text>
+<path d="M317 78V416" stroke="#42516c"/>
+<text x="357" y="96" text-anchor="middle">13</text>
+<path d="M397 78V416" stroke="#42516c"/>
+<text x="437" y="96" text-anchor="middle">14</text>
+<path d="M477 78V416" stroke="#42516c"/>
+<text x="517" y="96" text-anchor="middle">15</text>
+<path d="M557 78V416" stroke="#42516c"/>
+<text x="597" y="96" text-anchor="middle">16</text>
+<path d="M637 78V416" stroke="#42516c"/>
+<text x="677" y="96" text-anchor="middle">17</text>
+<path d="M717 78V416" stroke="#42516c"/>
+<text x="757" y="96" text-anchor="middle">18</text>
+<path d="M797 78V416" stroke="#42516c"/>
+<text x="837" y="96" text-anchor="middle">19</text>
+<path d="M877 78V416" stroke="#42516c"/>
+<text x="917" y="96" text-anchor="middle">20</text>
+<path d="M957 78V416" stroke="#42516c"/>
+<text x="997" y="96" text-anchor="middle">21</text>
+<path d="M1037 78V416" stroke="#42516c"/>
+<text x="1077" y="96" text-anchor="middle">22</text>
+<text x="22" y="130">PC</text>
+<text x="197" y="130" fill="#a5caff" text-anchor="middle">2C</text>
+<text x="277" y="130" fill="#a5caff" text-anchor="middle">30</text>
+<text x="357" y="130" fill="#a5caff" text-anchor="middle">34</text>
+<text x="437" y="130" fill="#a5caff" text-anchor="middle">38</text>
+<text x="517" y="130" fill="#a5caff" text-anchor="middle">48</text>
+<text x="597" y="130" fill="#a5caff" text-anchor="middle">4C</text>
+<text x="677" y="130" fill="#a5caff" text-anchor="middle">50</text>
+<text x="757" y="130" fill="#a5caff" text-anchor="middle">54</text>
+<text x="837" y="130" fill="#a5caff" text-anchor="middle">58</text>
+<text x="917" y="130" fill="#a5caff" text-anchor="middle">3C</text>
+<text x="997" y="130" fill="#a5caff" text-anchor="middle">40</text>
+<text x="1077" y="130" fill="#a5caff" text-anchor="middle">44</text>
+<text x="22" y="168">XPC</text>
+<text x="197" y="168" fill="#a5caff" text-anchor="middle">24</text>
+<text x="277" y="168" fill="#a5caff" text-anchor="middle">28</text>
+<text x="357" y="168" fill="#a5caff" text-anchor="middle">2C</text>
+<text x="437" y="168" fill="#a5caff" text-anchor="middle">–</text>
+<text x="517" y="168" fill="#a5caff" text-anchor="middle">–</text>
+<text x="597" y="168" fill="#a5caff" text-anchor="middle">38</text>
+<text x="677" y="168" fill="#a5caff" text-anchor="middle">48</text>
+<text x="757" y="168" fill="#a5caff" text-anchor="middle">4C</text>
+<text x="837" y="168" fill="#a5caff" text-anchor="middle">50</text>
+<text x="917" y="168" fill="#a5caff" text-anchor="middle">–</text>
+<text x="997" y="168" fill="#a5caff" text-anchor="middle">–</text>
+<text x="1077" y="168" fill="#a5caff" text-anchor="middle">3C</text>
+<text x="22" y="206">LOAD</text>
+<path d="M157 190H237V209H317V209H397V209H477V209H557V209H637V209H717V209H797V209H877V209H957V209H1037V190H1117" stroke="#67e8c5" stroke-width="2.5" fill="none"/>
+<text x="22" y="244">WMASK</text>
+<text x="197" y="244" fill="#a5caff" text-anchor="middle">00</text>
+<text x="277" y="244" fill="#a5caff" text-anchor="middle">02</text>
+<text x="357" y="244" fill="#a5caff" text-anchor="middle">00</text>
+<text x="437" y="244" fill="#a5caff" text-anchor="middle">00</text>
+<text x="517" y="244" fill="#a5caff" text-anchor="middle">00</text>
+<text x="597" y="244" fill="#a5caff" text-anchor="middle">00</text>
+<text x="677" y="244" fill="#a5caff" text-anchor="middle">00</text>
+<text x="757" y="244" fill="#a5caff" text-anchor="middle">00</text>
+<text x="837" y="244" fill="#a5caff" text-anchor="middle">00</text>
+<text x="917" y="244" fill="#a5caff" text-anchor="middle">00</text>
+<text x="997" y="244" fill="#a5caff" text-anchor="middle">00</text>
+<text x="1077" y="244" fill="#a5caff" text-anchor="middle">00</text>
+<text x="22" y="282">DEST</text>
+<text x="197" y="282" fill="#a5caff" text-anchor="middle">1F</text>
+<text x="277" y="282" fill="#a5caff" text-anchor="middle">00</text>
+<text x="357" y="282" fill="#a5caff" text-anchor="middle">00</text>
+<text x="437" y="282" fill="#a5caff" text-anchor="middle">00</text>
+<text x="517" y="282" fill="#a5caff" text-anchor="middle">00</text>
+<text x="597" y="282" fill="#a5caff" text-anchor="middle">01</text>
+<text x="677" y="282" fill="#a5caff" text-anchor="middle">08</text>
+<text x="757" y="282" fill="#a5caff" text-anchor="middle">01</text>
+<text x="837" y="282" fill="#a5caff" text-anchor="middle">00</text>
+<text x="917" y="282" fill="#a5caff" text-anchor="middle">00</text>
+<text x="997" y="282" fill="#a5caff" text-anchor="middle">00</text>
+<text x="1077" y="282" fill="#a5caff" text-anchor="middle">00</text>
+<text x="22" y="320">REDIRECT</text>
+<path d="M157 323H237V323H317V304H397V323H477V323H557V323H637V323H717V323H797V304H877V323H957V323H1037V323H1117" stroke="#67e8c5" stroke-width="2.5" fill="none"/>
+<text x="22" y="358">RETIRE</text>
+<path d="M157 342H237V342H317V342H397V361H477V361H557V342H637V342H717V342H797V342H877V361H957V361H1037V342H1117" stroke="#67e8c5" stroke-width="2.5" fill="none"/>
+<text x="22" y="396">FAULT</text>
+<path d="M157 399H237V399H317V399H397V399H477V399H557V399H637V399H717V399H797V399H877V399H957V399H1037V399H1117" stroke="#67e8c5" stroke-width="2.5" fill="none"/>
+</g></svg>

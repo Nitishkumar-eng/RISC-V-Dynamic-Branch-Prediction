@@ -1,0 +1,98 @@
+4. Executing CHECK pass (checking for obvious problems).
+Checking module core...
+Checking module predictor...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== core ===
+
+        +----------Local Count, excluding submodules.
+        |
+     1999 wires
+     8271 wire bits
+       71 public wires
+     1704 public wire bits
+       20 ports
+      306 port bits
+     3794 cells
+        1   BUFG
+       91   CARRY4
+     1315   FDRE
+        3   INV
+        1   LUT1
+      286   LUT2
+      218   LUT3
+      149   LUT4
+     1212   LUT5
+      505   LUT6
+       11   MUXF7
+        2   MUXF8
+        1 submodules
+        1   predictor
+
+   Estimated number of LCs:       2253
+
+=== predictor ===
+
+        +----------Local Count, excluding submodules.
+        |
+      255 wires
+      870 wire bits
+       72 public wires
+      203 public wire bits
+        7 ports
+       69 port bits
+      385 cells
+       64   FDRE
+       64   FDSE
+       88   LUT2
+        2   LUT3
+       22   LUT4
+       57   LUT5
+       88   LUT6
+
+   Estimated number of LCs:        201
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        |
+     4179 core
+      385 predictor
+
+        +----------Count including submodules.
+        |
+     2254 wires
+     9141 wire bits
+      143 public wires
+     1907 public wire bits
+       27 ports
+      375 port bits
+        - memories
+        - memory bits
+        - processes
+     4179 cells
+        1   BUFG
+       91   CARRY4
+     1379   FDRE
+       64   FDSE
+        3   INV
+        1   LUT1
+      374   LUT2
+      220   LUT3
+      171   LUT4
+     1269   LUT5
+      593   LUT6
+       11   MUXF7
+        2   MUXF8
+        1 submodules
+        1   predictor
+
+   Estimated number of LCs:       2253
+
+6. Executing JSON backend.
+
+End of script. Logfile hash: 04d6a43747, time: 20.81s, user: 20.81s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 33% 2x abc9_exe (6 sec), 24% 28x read_verilog (5 sec), ...

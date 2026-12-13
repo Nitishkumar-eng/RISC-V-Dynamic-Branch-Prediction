@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="545" viewBox="0 0 1120 545">
+<title>Three-stage processor and independent verification path</title>
+<defs>
+<marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#8ebfff"/></marker>
+<marker id="back" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#65e6cb"/></marker>
+</defs>
+<rect width="1120" height="545" fill="#101c30"/>
+<g font-family="DejaVu Sans,sans-serif" font-size="17" text-anchor="middle" fill="#e7f1ff">
+<text x="36" y="43" text-anchor="start" font-size="25" font-weight="bold">RV32I  /  Three-stage in-order pipeline</text>
+<g stroke="#8ebfff" fill="#1b3455" stroke-width="1.5">
+<rect x="36" y="129" width="285" height="158" rx="12"/>
+<rect x="417" y="129" width="285" height="158" rx="12"/>
+<rect x="798" y="129" width="285" height="158" rx="12"/>
+<rect x="36" y="393" width="285" height="104" rx="12"/>
+<rect x="417" y="393" width="285" height="104" rx="12"/>
+<rect x="798" y="393" width="285" height="104" rx="12" stroke="#65e6cb" fill="#133c43"/>
+</g>
+<g fill="none" stroke="#8ebfff" stroke-width="2" marker-end="url(#arr)">
+<path d="M321 207H416"/><path d="M702 207H797"/>
+<path d="M178 393V288"/><path d="M321 445H416"/><path d="M702 445H797"/><path d="M940 287V392"/>
+</g>
+<g stroke="#65e6cb" stroke-width="2" fill="none" marker-end="url(#back)">
+<path d="M940 129V91H178V128"/><path d="M850 287V344H560V288"/>
+</g>
+<g font-weight="bold" font-size="19">
+<text x="178" y="163">01   Fetch</text><text x="559" y="163">02   Decode</text><text x="940" y="163">03   Execute</text>
+<text x="178" y="433">Program image</text><text x="559" y="433">Unicorn RV32</text><text x="940" y="433">Differential checker</text>
+</g>
+<text x="178" y="202">PC and direct targets</text><text x="178" y="231">64 × 2-bit counters</text><text x="178" y="260">Next PC selection</text>
+<text x="559" y="202">Read source registers</text><text x="559" y="231">Forward X result</text><text x="559" y="260">Latch operands and guess</text>
+<text x="940" y="202">ALU and branch resolution</text><text x="940" y="231">Load and store lanes</text><text x="940" y="260">Writeback and retirement</text>
+<text x="178" y="465">GNU assembler + linker</text><text x="559" y="465">Single-step reference</text><text x="940" y="465">PC, registers and memory</text>
+<g fill="#65e6cb"><text x="559" y="80">Train on retired branches and redirect on a wrong next PC</text>
+<text x="705" y="369">Writeback and bypass</text></g>
+<g fill="#b4cfee" font-size="15"><text x="369" y="194">F / D</text><text x="750" y="194">D / X</text>
+<text x="243" y="342">Instruction</text><text x="1005" y="342">RTL trace</text><text x="750" y="431">Expected</text></g>
+</g></svg>
