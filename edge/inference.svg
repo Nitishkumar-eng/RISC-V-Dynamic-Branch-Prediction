@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" width="1200" height="530">
+<rect width="100%" height="100%" fill="#101c30"/>
+<g font-family="monospace" font-size="16" fill="#dceafe">
+<text x="20" y="36" font-size="22">Model upload, first inference and APB readback</text>
+<text x="20" y="70">Cycle</text>
+<path stroke="#344968" d="M176 78V515"/><text x="176" y="70" text-anchor="middle">67</text>
+<path stroke="#344968" d="M266 78V515"/><text x="266" y="70" text-anchor="middle">77</text>
+<path stroke="#344968" d="M356 78V515"/><text x="356" y="70" text-anchor="middle">87</text>
+<path stroke="#344968" d="M446 78V515"/><text x="446" y="70" text-anchor="middle">97</text>
+<path stroke="#344968" d="M536 78V515"/><text x="536" y="70" text-anchor="middle">107</text>
+<path stroke="#344968" d="M626 78V515"/><text x="626" y="70" text-anchor="middle">117</text>
+<path stroke="#344968" d="M716 78V515"/><text x="716" y="70" text-anchor="middle">127</text>
+<path stroke="#344968" d="M806 78V515"/><text x="806" y="70" text-anchor="middle">137</text>
+<path stroke="#344968" d="M896 78V515"/><text x="896" y="70" text-anchor="middle">147</text>
+<path stroke="#344968" d="M986 78V515"/><text x="986" y="70" text-anchor="middle">157</text>
+<path stroke="#344968" d="M1076 78V515"/><text x="1076" y="70" text-anchor="middle">167</text>
+<path stroke="#344968" d="M1166 78V515"/><text x="1166" y="70" text-anchor="middle">177</text>
+<text x="20" y="106">START</text>
+<path d="M176 110H212V90H221V110H1166" stroke="#95c6ff" fill="none" stroke-width="2.3"/>
+<text x="20" y="142">BUSY</text>
+<path d="M176 146H221V126H608V146H1166" stroke="#95c6ff" fill="none" stroke-width="2.3"/>
+<text x="20" y="178">CFG_VALID</text>
+<path d="M176 182H401V162H545V182H572V162H590V182H1166" stroke="#95c6ff" fill="none" stroke-width="2.3"/>
+<text x="20" y="214">DONE</text>
+<path d="M176 218H599V198H608V218H1166" stroke="#95c6ff" fill="none" stroke-width="2.3"/>
+<text x="20" y="250">LOADED</text>
+<path d="M176 254H590V234H1166" stroke="#95c6ff" fill="none" stroke-width="2.3"/>
+<text x="20" y="286">LAUNCH</text>
+<path d="M176 290H752V270H761V290H1166" stroke="#6eebcd" fill="none" stroke-width="2.3"/>
+<text x="20" y="322">PROCESSING</text>
+<path d="M176 326H761V306H869V326H1166" stroke="#6eebcd" fill="none" stroke-width="2.3"/>
+<text x="20" y="358">OUT_VALID</text>
+<path d="M176 362H860V342H869V362H1166" stroke="#6eebcd" fill="none" stroke-width="2.3"/>
+<text x="20" y="394">VALID</text>
+<path d="M176 398H869V378H1166" stroke="#6eebcd" fill="none" stroke-width="2.3"/>
+<text x="20" y="430">WRITE_APB</text>
+<path d="M176 434H941V414H1004V434H1076V414H1121V434H1166" stroke="#ffc786" fill="none" stroke-width="2.3"/>
+<text x="20" y="466">READ_APB</text>
+<path d="M176 470H1004V450H1067V470H1166" stroke="#ffc786" fill="none" stroke-width="2.3"/>
+<text x="20" y="502">READY</text>
+<path d="M176 486H815V506H824V486H941V506H995V486H1004V506H1058V486H1076V506H1112V486H1166" stroke="#ffc786" fill="none" stroke-width="2.3"/>
+</g></svg>

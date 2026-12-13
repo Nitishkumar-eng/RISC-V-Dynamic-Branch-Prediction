@@ -1,0 +1,34 @@
+Found and reported 0 problems.
+
+7. Printing statistics.
+
+=== core ===
+
+   Number of wires:               2274
+   Number of wire bits:           8812
+   Number of public wires:          82
+   Number of public wire bits:    1823
+   Number of ports:                 24
+   Number of port bits:            313
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4879
+     BUFG                            1
+     CARRY4                         95
+     FDRE                         1313
+     INV                             4
+     LUT1                          157
+     LUT2                          371
+     LUT3                          552
+     LUT4                          261
+     LUT5                          180
+     LUT6                         1181
+     MUXF7                         559
+     MUXF8                         205
+
+   Estimated number of LCs:       2174
+
+End of script. Logfile hash: 2e0a0c227b, CPU: user 11.97s system 0.40s, MEM: 264.70 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 22% 1x abc (3 sec), 16% 8x techmap (2 sec), ...

@@ -78,7 +78,12 @@ def verify(source, code, mode, stop):
     cpu.hook_add(UC_HOOK_MEM_WRITE | UC_HOOK_MEM_READ, memory)
     count = branches = misses = redirects = 0
     table = [1]*64
+    global_table = [1]*256
+    chooser = [1]*64
+    history = 0
     updates = []
+    def step(c, up):
+        return max(0,min(3,c+(1 if up else -1)))
     for line in trace.read_text().splitlines():
         ref_pc = cpu.reg_read(UC_RISCV_REG_PC)
         ref_ir = int.from_bytes(cpu.mem_read(ref_pc, 4), 'little')
@@ -89,7 +94,7 @@ def verify(source, code, mode, stop):
             assert cycles == count + 3 + 2*redirects, context
             if name == 'loop':
                 assert int.from_bytes(cpu.mem_read(0x10000,4),'little') == 5050
-                assert misses == (2 if mode=='dynamic' else 99)
+                assert misses == (99 if mode=='static' else 2)
             return count, branches, misses, cycles
         cycle,pc,ir,npc,rd,val,load,mask,addr,data,branch,miss,redirect,effective = (
             int(x,16) for x in line.split())
@@ -108,14 +113,20 @@ def verify(source, code, mode, stop):
         # The fetch edge is two cycles earlier. A simultaneous table write
         # becomes visible only on the following fetch.
         while updates and updates[0][0] < cycle-2:
-            _, idx, delta = updates.pop(0)
-            table[idx] = max(0,min(3,table[idx]+delta))
+            _, idx, key, local, glob, outcome = updates.pop(0)
+            table[idx] = step(table[idx],outcome)
+            global_table[key] = step(global_table[key],outcome)
+            history = ((history<<1) | outcome) & 255
+            if local != glob:
+                chooser[idx] = step(chooser[idx],glob==outcome)
         if branch:
             idx = (pc>>2)&63
-            predicted = mode=='dynamic' and table[idx]>=2
+            key = ((pc>>2)&255)^history
+            local, glob = table[idx]>=2, global_table[key]>=2
+            predicted = mode!='static' and (glob if mode=='hybrid' and chooser[idx]>=2 else local)
             taken = actual != pc+4  # test programs avoid branch offsets of +4
             assert miss == (predicted != taken), context
-            updates.append((cycle,idx,1 if taken else -1))
+            updates.append((cycle,idx,key,local,glob,taken))
         assert redirect == (miss or (opcode==0x67 and actual!=pc+4)), context
         count += 1
         branches += branch
@@ -139,14 +150,14 @@ if __name__ == "__main__":
         path.write_text(f'addi x1,x0,7\n.word {word:#x}\n')
         stops[name] = word
         sources.append(path)
-    rows = ['| Program | Retired | Branches | Dynamic misses | Static misses | Dynamic cycles | Static cycles |',
-            '|---|---:|---:|---:|---:|---:|---:|']
-    totals = [0]*6
+    rows = ['| Program | Retired | Branches | Hybrid misses | Bimodal misses | Static misses | Hybrid cycles | Bimodal cycles | Static cycles |',
+            '|---|' + '---:|'*8]
+    totals = [0]*8
     for source in sources:
         code = assemble(source)
-        dyn, sta = [verify(source,code,m,stops.get(source.stem,STOP)) for m in ('dynamic','static')]
-        assert dyn[:2] == sta[:2]
-        values = [*dyn[:2],dyn[2],sta[2],dyn[3],sta[3]]
+        hyb, dyn, sta = [verify(source,code,m,stops.get(source.stem,STOP)) for m in ('hybrid','dynamic','static')]
+        assert hyb[:2] == dyn[:2] == sta[:2]
+        values = [*dyn[:2],hyb[2],dyn[2],sta[2],hyb[3],dyn[3],sta[3]]
         totals = [a+b for a,b in zip(totals,values)]
         rows.append('| '+source.stem+' | '+' | '.join(map(str,values))+' |')
     rows.append('| **Total** | '+' | '.join(map(str,totals))+' |')

@@ -1,27 +1,31 @@
 # RISC-V processor with dynamic branch prediction and differential verification
 
-A three-stage SystemVerilog core executes RV32I integer programs. The same binary runs on two RTL configurations and an independent Unicorn RV32 emulator. The checker compares each retired instruction and measures the cost of incorrect predictions.
+A three-stage SystemVerilog core executes RV32I integer programs. The same binary runs on three RTL configurations and an independent Unicorn RV32 emulator. The checker compares each retired instruction and measures the cost of incorrect predictions.
+
+**[Edge AI SoC](edge/README.md)** integrates this core, Pravaha DMA, AXI4-Lite to APB4 peripherals and a two-layer INT8 network. [System waveform](edge/inference.svg) · [Simulation output](edge/output.txt)
 
 ![Pipeline, prediction feedback and reference model](docs/architecture.svg)
 
-[Core RTL](rtl/core.sv) · [Predictor](rtl/predictor.sv) · [Differential checker](tb/check.py) · [All results](docs/results.md) · [XC7 mapping](docs/xc7.txt)
+[Core RTL](rtl/core.sv) · [Tournament predictor](rtl/tournament.sv) · [Bimodal table](rtl/predictor.sv) · [Differential checker](tb/check.py) · [All results](docs/results.md) · [XC7 mapping](docs/xc7.txt)
 
 ## What the predictor changes
 
-Both configurations use direct JAL targets and predict fall-through for JALR. Only conditional branch direction differs. Each program starts with a fresh reset.
+All three configurations predict the direct JAL target and use fall-through for JALR. The comparison changes only conditional branch prediction. Each of the 17 programs starts from reset and executes the same binary in all three configurations.
 
-| Workload | Conditional branches | Dynamic misses | Always-not-taken misses | Dynamic cycles | Baseline cycles |
-|---|---:|---:|---:|---:|---:|
-| [Sum from 100 to 1](programs/loop.S) | 100 | 2 | 99 | 311 | 505 |
-| [Alternating condition](programs/alternating.S) | 200 | 102 | 149 | 659 | 753 |
-| [Aliasing stress](programs/alias.S) | 120 | 82 | 79 | 369 | 363 |
-| **All 17 programs** | **1,046** | **509** | **640** | **7,238** | **7,500** |
+| DYNAMIC | Direction predictor | Misses / 1,046 | Accuracy | Cycles | XC7 logic cells |
+|---|---|---:|---:|---:|---:|
+| 0 | Always not taken | 640 | 38.81% | 7,500 | [2,174](docs/static.txt) |
+| 1 | Original bimodal | 509 | 51.34% | 7,238 | [2,342](docs/bimodal.txt) |
+| 2 | Tournament (default) | 339 | 67.59% | 6,898 | [3,280](docs/xc7.txt) |
 
-The sum loop returns 5,050. Its backward branch misses on the first iteration and on exit. Across the full synthetic suite, dynamic direction accuracy was **51.3%** versus **38.8%** for the baseline. The measured cycle reduction was **3.49%**. These figures depend on the workload. Two opposite branches 256 bytes apart share a counter in the alias test and cost six extra cycles.
+Relative to bimodal, the tournament design cuts misses by **33.4%** and simulated cycles by **4.70%**, at **40.1% more estimated logic cells** for the core. The new design has 776 predictor state bits versus 128. This compares complete designs with different storage budgets. Cycle counts include two fill cycles and the terminal stop per program. Clock frequency was not measured.
+
+The improvement is concentrated in [aliasing](programs/alias.S) (82 → 7 misses) and [alternation](programs/alternating.S) (102 → 7). The [sum loop](programs/loop.S) still misses twice. Across eight random seeds, the net miss count is unchanged. See [all program results](docs/results.md).
 
 ## Pipeline behavior
 
-- **Fetch** uses PC bits 7 through 2 to index 64 two-bit saturating counters. Each starts at 01 (weakly not taken). The high bit selects the branch target. Simultaneous training and fetch of one entry reads its old value.
+- **Fetch** reads a 64-entry bimodal table indexed by PC[7:2] and a 256-entry gshare table indexed by PC[9:2] XOR the last eight retired conditional outcomes. A 64-entry PC-indexed chooser selects the vote. All counters start at 01, favoring fall-through and bimodal. Fetch sees the old state during a simultaneous update.
+- **Prediction metadata** carries both votes and the original gshare index through the pipeline. At retirement, both direction counters train and history shifts once. Only disagreements train the chooser toward the correct vote. Wrong-path instructions never train.
 - **Decode** reads both operands and bypasses a matching nonzero destination from execute, including load results. Register x0 stays zero.
 - **Execute** resolves the next PC and updates the table only for retiring conditional branches. An incorrect next PC invalidates both younger instructions. The two empty retirement slots are included in the reported cycles.
 
@@ -47,22 +51,23 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 make test
-make synth
-gtkwave build/loop-dynamic.vcd  # optional, requires GTKWave
+make benchmark-area
+make edge edge-check edge-synth
+gtkwave build/loop-hybrid.vcd  # optional, requires GTKWave
 ```
 
 The CI artifact contains generated assembly, ELF images, traces, VCD files, cycle diagrams, the results table, synthesis log and JSON netlist. Regenerate the checked-in plots and results with `make test` followed by `cp build/{loop.svg,hazards.svg,results.md} docs/` in Bash.
 
 ## Verification scope
 
-The regression compares **6,167 retired instructions per configuration**. Four directed programs cover branches, dependencies, control transfers and lane accesses. Eight reproducible seeds mix signed and unsigned arithmetic, shifts, branches and memory operations. Five terminal tests check unsupported encoding, ECALL and misaligned load, store and jump handling. The [predictor testbench](tb/predictor_tb.sv) checks every entry, both saturation limits, aliasing and reset.
+The regression compares **6,167 retired instructions per configuration**. Four directed programs cover branches, dependencies, control transfers and lane accesses. Eight reproducible seeds mix signed and unsigned arithmetic, shifts, branches and memory operations. Five terminal tests check unsupported encoding, ECALL and misaligned load, store and jump handling. The [predictor testbench](tb/predictor_tb.sv) checks every bimodal entry, both saturation limits, aliasing and reset.
 
 The checker single-steps Unicorn from PC zero and compares instruction, current and next PC, destination and value, plus memory event address, byte lanes and stored bytes. It models predictor updates with fetch timing and checks cycle counts including two fill cycles and the final stop cycle. The terminating instruction is checked separately and excluded from retirement. Test branches avoid a +4 offset so direction is observable from the next PC.
 
 ## Integration and limits
 
-Use a synchronous active-high reset. Instruction and data reads are combinational. Stores commit on the rising edge with little-endian byte enables. The testbench places 16 KiB of code at zero and 4 KiB of RAM at 0x10000. There are no memory stalls or bus adapters.
+Use a synchronous active-high reset. Instruction and data reads are combinational. Stores commit on the rising edge with little-endian byte enables. The testbench places 16 KiB of code at zero and 4 KiB of RAM at 0x10000. Standalone tests use STALLABLE=0. Set STALLABLE=1 for a blocking data interface. Hold mem_ready low to freeze the pipeline. Use mem_req, mem_write and request_mask to start a transfer. The load and wmask outputs indicate retirement only.
 
 The core implements RV32I arithmetic, logical, control-flow, load/store and FENCE operations. ECALL, EBREAK, illegal instructions and misalignment raise a terminal fault until reset. There is no privileged trap handler, CSR file, interrupt controller or M/C extension. The tests do not establish ISA certification.
 
-Yosys 0.71 estimated **2,253 logic cells** for the dynamic core targeting Xilinx 7-series primitives without I/O pads or external memories. Mapping varies by version. Placement, routing, timing closure and board operation remain unverified.
+The mapping reports use Yosys 0.52 targeting Xilinx 7-series primitives without I/O pads or external memories. All three modes use the same local flow. Mapping varies by tool version. Placement, routing, timing closure and board operation remain unverified.

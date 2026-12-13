@@ -26,7 +26,7 @@
 <text x="178" y="163">01   Fetch</text><text x="559" y="163">02   Decode</text><text x="940" y="163">03   Execute</text>
 <text x="178" y="433">Program image</text><text x="559" y="433">Unicorn RV32</text><text x="940" y="433">Differential checker</text>
 </g>
-<text x="178" y="202">PC and direct targets</text><text x="178" y="231">64 × 2-bit counters</text><text x="178" y="260">Next PC selection</text>
+<text x="178" y="202">PC and direct targets</text><text x="178" y="231">Bimodal + gshare</text><text x="178" y="260">Chooser and next PC</text>
 <text x="559" y="202">Read source registers</text><text x="559" y="231">Forward X result</text><text x="559" y="260">Latch operands and guess</text>
 <text x="940" y="202">ALU and branch resolution</text><text x="940" y="231">Load and store lanes</text><text x="940" y="260">Writeback and retirement</text>
 <text x="178" y="465">GNU assembler + linker</text><text x="559" y="465">Single-step reference</text><text x="940" y="465">PC, registers and memory</text>

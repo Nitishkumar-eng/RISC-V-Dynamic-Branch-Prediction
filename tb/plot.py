@@ -5,7 +5,7 @@ from pathlib import Path
 def samples(name):
     ids, values = {}, {}
     t = 0
-    for line in Path(f'build/{name}-dynamic.vcd').read_text().splitlines():
+    for line in Path(f'build/{name}-hybrid.vcd').read_text().splitlines():
         if line.startswith('$var'):
             _, _, _, key, signal, *_ = line.split()
             ids.setdefault(key, signal)

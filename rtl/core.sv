@@ -1,7 +1,9 @@
 `timescale 1ns/1ps
 // Three stages, combinational instruction and aligned data word reads.
-module core #(parameter DYNAMIC=1) (
-    input wire clk, reset,
+module core #(parameter DYNAMIC=2, parameter STALLABLE=0) (
+    input wire clk, reset, mem_ready,
+    output wire mem_req, mem_write,
+    output wire [3:0] request_mask,
     output reg [31:0] pc,
     input wire [31:0] insn,
     output wire [31:0] addr, wdata,
@@ -23,7 +25,11 @@ module core #(parameter DYNAMIC=1) (
     wire prediction;
     reg taken;
     predictor bht(clk,reset,branch,taken,pc,xpc,prediction);
-    wire guess = DYNAMIC && prediction && insn[6:0]==7'h63;
+    wire [9:0] token;
+    reg [9:0] dtoken, xtoken;
+    wire hybrid;
+    tournament tournament_bp(clk,reset,branch,taken,prediction,pc,xpc,xtoken,token,hybrid);
+    wire guess = (DYNAMIC==2 ? hybrid : DYNAMIC==1 && prediction) && insn[6:0]==7'h63;
     wire [31:0] jump_offset={{11{insn[31]}},insn[31],insn[19:12],insn[20],insn[30:21],1'b0};
     wire [31:0] fetch_next = insn[6:0]==7'h6f ? pc+jump_offset :
                              guess ? pc+bimm(insn) : pc+4;
@@ -132,7 +138,11 @@ module core #(parameter DYNAMIC=1) (
     end
     wire active=xv && !reset && !halted;
     assign fault=active && (illegal || |next_pc[1:0]);
-    assign retire=active && !fault;
+    assign mem_req=active && !fault && (op==7'h03 || op==7'h23);
+    assign mem_write=mem_req && op==7'h23;
+    assign request_mask=mem_write ? lanes : 0;
+    wire stalled=STALLABLE && mem_req && !mem_ready;
+    assign retire=active && !fault && !stalled;
     assign dest=retire && write_rd ? ir[11:7] : 0;
     assign load=retire && op==7'h03;
     assign wmask=retire ? lanes : 0;
@@ -148,7 +158,9 @@ module core #(parameter DYNAMIC=1) (
             xv<=0;
             halted<=0;
             for (j=0;j<32;j=j+1) regs[j]<=0;
-        end else if (!halted) begin
+        end else if (!halted && !stalled) begin
+            dtoken<=token;
+            xtoken<=dtoken;
             if (dest!=0) regs[dest]<=result;
             if (fault) halted<=1;
             if (redirect) pc<=next_pc;

@@ -1,0 +1,90 @@
+Found and reported 0 problems.
+
+7. Printing statistics.
+
+=== core ===
+
+   Number of wires:               2303
+   Number of wire bits:           9046
+   Number of public wires:          84
+   Number of public wire bits:    1825
+   Number of ports:                 24
+   Number of port bits:            313
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4928
+     BUFG                            1
+     CARRY4                        103
+     FDRE                         1315
+     INV                             4
+     LUT1                          167
+     LUT2                          388
+     LUT3                          465
+     LUT4                          302
+     LUT5                          225
+     LUT6                         1180
+     MUXF7                         572
+     MUXF8                         205
+     predictor                       1
+
+   Estimated number of LCs:       2172
+
+=== predictor ===
+
+   Number of wires:                239
+   Number of wire bits:            796
+   Number of public wires:          72
+   Number of public wire bits:     203
+   Number of ports:                  7
+   Number of port bits:             69
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                368
+     FDRE                           64
+     FDSE                           64
+     LUT2                           64
+     LUT3                           18
+     LUT4                           14
+     LUT5                           19
+     LUT6                          119
+     MUXF7                           4
+     MUXF8                           2
+
+   Estimated number of LCs:        186
+
+=== design hierarchy ===
+
+   core                              1
+     predictor                       1
+
+   Number of wires:               2542
+   Number of wire bits:           9842
+   Number of public wires:         156
+   Number of public wire bits:    2028
+   Number of ports:                 31
+   Number of port bits:            382
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5295
+     BUFG                            1
+     CARRY4                        103
+     FDRE                         1379
+     FDSE                           64
+     INV                             4
+     LUT1                          167
+     LUT2                          452
+     LUT3                          483
+     LUT4                          316
+     LUT5                          244
+     LUT6                         1299
+     MUXF7                         576
+     MUXF8                         207
+
+   Estimated number of LCs:       2342
+
+End of script. Logfile hash: 4d405b48c4, CPU: user 10.76s system 0.50s, MEM: 269.78 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 23% 1x abc (3 sec), 19% 8x techmap (2 sec), ...

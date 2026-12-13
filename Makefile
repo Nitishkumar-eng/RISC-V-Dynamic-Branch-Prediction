@@ -5,6 +5,7 @@ test:
 	mkdir -p build
 	iverilog -g2012 -Wall -s predictor_tb -o build/unit rtl/predictor.sv tb/predictor_tb.sv
 	vvp build/unit
+	iverilog -g2012 -Wall -s tb -Ptb.DYNAMIC=2 -o build/hybrid rtl/*.sv tb/tb.sv
 	iverilog -g2012 -Wall -s tb -o build/dynamic rtl/*.sv tb/tb.sv
 	iverilog -g2012 -Wall -s tb -Ptb.DYNAMIC=0 -o build/static rtl/*.sv tb/tb.sv
 	python3 tb/check.py
@@ -17,3 +18,29 @@ synth:
 
 clean:
 	rm -rf build
+
+.PHONY: edge edge-check
+edge:
+	mkdir -p build
+	python3 edge/sim/generate.py
+	iverilog -g2012 -s system_tb -o build/system rtl/*.sv edge/ip/*.sv edge/*.sv edge/sim/system_tb.sv
+	vvp build/system >build/system.log || { cat build/system.log; exit 1; }
+	cat build/system.log
+	grep -q '^PASS Edge SoC' build/system.log
+	python3 edge/sim/wave.py
+	iverilog -g2012 -s errors_tb -o build/errors rtl/*.sv edge/ip/*.sv edge/*.sv edge/sim/errors_tb.sv
+	vvp build/errors
+
+edge-check:
+	mkdir -p build
+	$(YOSYS) -ql build/edge-check.log -p 'read_verilog -sv rtl/*.sv edge/ip/*.sv edge/*.sv; hierarchy -check -top edge_soc; proc; opt; check -assert; stat'
+
+.PHONY: benchmark-area edge-synth
+benchmark-area: synth
+	for mode in 0 1; do \
+		$(YOSYS) -ql build/mode-$$mode.log -p "read_verilog -sv rtl/*.sv; chparam -set DYNAMIC $$mode core; synth_xilinx -family xc7 -top core -noiopad; check -assert; stat -tech xilinx" || exit 1; \
+	done
+
+edge-synth:
+	mkdir -p build
+	$(YOSYS) -ql build/edge-synth.log -p 'read_verilog -sv rtl/*.sv edge/ip/*.sv edge/*.sv; synth_xilinx -family xc7 -top edge_soc -noiopad; check -assert; stat -tech xilinx; write_json build/edge.json'
