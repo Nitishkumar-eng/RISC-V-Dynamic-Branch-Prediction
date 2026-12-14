@@ -8,6 +8,14 @@ A three-stage SystemVerilog core executes RV32I integer programs. The same binar
 
 [Core RTL](rtl/core.sv) · [Tournament predictor](rtl/tournament.sv) · [Bimodal table](rtl/predictor.sv) · [Differential checker](tb/check.py) · [All results](docs/results.md) · [XC7 mapping](docs/xc7.txt)
 
+[Edge AI SoC](edge/) · [Workload results](docs/workloads.md) · [Trained model](edge/trained/) · [CI](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions) · [Releases](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/releases) · [MIT](LICENSE)
+
+| Verification | Details |
+|---|---|
+| [Run locally](#run-locally) | `make test` after setup |
+| Regression | 59,471 instructions per predictor across 20 programs against Unicorn. |
+| Scope | The three-stage core runs a bare-metal RV32I subset. The SoC demo uses RTL simulation and FPGA synthesis. |
+
 ## Trained inference and application workloads
 
 [INT8 Iris demo](edge/trained/README.md) · [Application benchmarks](docs/workloads.md) · [Assembly sources](workloads)
