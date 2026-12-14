@@ -6,7 +6,7 @@ A three-stage SystemVerilog core executes RV32I integer programs. The same binar
 
 **[Edge AI SoC](edge/README.md)** integrates this core, Pravaha DMA, AXI4-Lite to APB4 peripherals and a two-layer INT8 network. [System waveform](edge/inference.svg) · [Simulation output](edge/output.txt)
 
-**[Configurable L1 data cache](cache/)** adds a private AXI4 RAM window to the Edge AI SoC. All 48 capacity, associativity and write-policy configurations passed the Python reference comparison. [Dirty eviction waveform](cache/reports/dirty.svg) · [UVM and placement CI](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/runs/49240068508)
+**[Configurable L1 data cache](cache/)** adds a private AXI4 RAM window to the Edge AI SoC. All 48 capacity, associativity and write-policy configurations passed the Python reference comparison. [Standalone cache repository](https://github.com/Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4) · [Dirty eviction waveform](cache/reports/dirty.svg) · [UVM and placement CI](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/runs/49240068508)
 
 ![Pipeline, prediction feedback and reference model](docs/architecture.svg)
 
