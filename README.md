@@ -1,5 +1,7 @@
 # RISC-V processor with dynamic branch prediction and differential verification
 
+[![CI status](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/workflows/verify.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A three-stage SystemVerilog core executes RV32I integer programs. The same binary runs on three RTL configurations and an independent Unicorn RV32 emulator. The checker compares each retired instruction and measures the cost of incorrect predictions.
 
 **[Edge AI SoC](edge/README.md)** integrates this core, Pravaha DMA, AXI4-Lite to APB4 peripherals and a two-layer INT8 network. [System waveform](edge/inference.svg) · [Simulation output](edge/output.txt)
@@ -8,7 +10,7 @@ A three-stage SystemVerilog core executes RV32I integer programs. The same binar
 
 [Core RTL](rtl/core.sv) · [Tournament predictor](rtl/tournament.sv) · [Bimodal table](rtl/predictor.sv) · [Differential checker](tb/check.py) · [All results](docs/results.md) · [XC7 mapping](docs/xc7.txt)
 
-[Edge AI SoC](edge/) · [Workload results](docs/workloads.md) · [Trained model](edge/trained/) · [CI](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions) · [Releases](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/releases) · [MIT](LICENSE)
+[Edge AI SoC](edge/) · [Workload results](docs/workloads.md) · [Trained model](edge/trained/) · [CI](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions) · [Releases](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/releases)
 
 | Verification | Details |
 |---|---|
