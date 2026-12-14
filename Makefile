@@ -56,3 +56,26 @@ trained: edge
 .PHONY: demo-synth
 demo-synth: trained
 	$(YOSYS) -ql build/demo-synth.log -p 'read_verilog -sv rtl/*.sv edge/ip/*.sv edge/*.sv edge/trained/board.sv; synth_xilinx -family xc7 -top edge_demo -noiopad; check -assert; stat -tech xilinx; write_json build/demo.json'
+
+.PHONY: cache-test cache-edge cache-synth cache-uvm
+cache-test:
+	python3 cache/tb/matrix.py
+
+cache-edge:
+	mkdir -p build/cache
+	python3 cache/tb/integrate.py
+	iverilog -g2012 -DEDGE_L1 -Icache/tb -s system_tb -o build/cache/edge rtl/*.sv edge/ip/*.sv edge/*.sv cache/rtl/*.sv cache/tb/ram.sv edge/sim/system_tb.sv
+	vvp build/cache/edge > build/cache/edge.log || { cat build/cache/edge.log; exit 1; }
+	grep '^PASS L1' build/cache/edge.log
+	grep '^PASS Edge SoC' build/cache/edge.log
+	yosys -ql build/cache/edge-check.log -p 'read_verilog -sv -DEDGE_L1 rtl/*.sv edge/ip/*.sv edge/*.sv cache/rtl/*.sv; hierarchy -check -top edge_soc; proc; opt; check -assert; stat'
+
+cache-synth:
+	bash cache/physical/map.sh
+
+cache-uvm:
+	bash cache/tb/uvm.sh
+
+.PHONY: cache-place
+cache-place: cache-synth
+	bash cache/physical/place.sh

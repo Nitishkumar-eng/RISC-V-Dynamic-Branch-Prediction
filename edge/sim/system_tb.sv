@@ -8,11 +8,27 @@ module system_tb;
     reg [31:0] rom[0:1023], expected[0:15], model[0:35];
     wire [31:0] insn=pc<4096 ? rom[pc[11:2]] : 0;
     wire [31:0] gpio_in=0;
+`ifdef EDGE_L1
+    `include "bus.svh"
+    wire fail_read=0,fail_write=0;
+    ram mem(.*);
+    integer hits=0,misses=0,evictions=0;
+    always @(posedge clk) if(!reset) begin
+        if(dut.l1.hit) hits<=hits+1;
+        if(dut.l1.miss) misses<=misses+1;
+        if(dut.l1.eviction) evictions<=evictions+1;
+        if(dut.l1.req && (dut.req || dut.addr[31:16]!=16'h8000)) $fatal(1,"alias");
+    end
+`endif
     edge_soc dut(.*);
     integer words=0, outputs=0, bursts=0, results=0, ticks=0, waits=0, loads=0;
     reg saw_irq=0, complete=0;
     initial begin
+`ifdef EDGE_L1
+        $readmemh("build/cache/fw.hex",rom);
+`else
         $readmemh("build/firmware.hex",rom);
+`endif
         $readmemh("build/scores.hex",expected);
         $readmemh("build/model.hex",model);
         $dumpfile("build/edge.vcd");
@@ -24,7 +40,7 @@ module system_tb;
         ticks=ticks+1;
         if (ticks>5000 || bus_error || dut.error) $fatal(1,"system error pc=%h",pc);
         if (irq) saw_irq=1;
-        if (dut.req && !dut.ready) begin
+        if (dut.cpu_req && !dut.cpu_ready) begin
             waits=waits+1;
             if (dut.cpu.retire) $fatal(1,"premature retirement");
         end
@@ -51,6 +67,11 @@ module system_tb;
             if (!complete || !saw_irq || irq!==0 || gpio_oe!==32'hffffffff ||
                 gpio_out!==expected[15] || loads!=2 || words!=36 || bursts!=4 ||
                 results!=16 || outputs!=16 || waits==0) $fatal(1,"incomplete");
+`ifdef EDGE_L1
+            if(hits!=4 || misses!=4 || evictions!=1 || mem.reads!=4 || mem.writes!=1 ||
+               mem.mem[0]!==32'h1234ab78 || mem.mem[1]!==32'h51ab0001) $fatal(1,"cache events");
+            $display("PASS L1 hits=%0d misses=%0d writebacks=%0d",hits,misses,evictions);
+`endif
             $display("PASS Edge SoC cycles=%0d stalls=%0d models=%0d bursts=%0d scores=%0d",ticks,waits,loads,bursts,outputs);
             $finish;
         end
