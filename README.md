@@ -1,6 +1,9 @@
-# RISC-V processor with dynamic branch prediction and differential verification
+# ![RISC-V processor with dynamic branch prediction and differential verification · 59,471 instructions per variant](docs/overview.svg)
 
-[![CI status](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/workflows/verify.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI status](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/workflows/verify.yml) [![MIT](https://img.shields.io/badge/license-MIT-087f70)](LICENSE)
+
+**[Compare the predictors against the same instruction stream](docs/results.md)**  
+[Pipeline](#pipeline-behavior) · [Run locally](#run-locally) · [Engineering portfolio](https://github.com/Nitishkumar-eng)
 
 A three-stage SystemVerilog core executes RV32I integer programs. The same binary runs on three RTL configurations and an independent Unicorn RV32 emulator. The checker compares each retired instruction and measures the cost of incorrect predictions.
 
@@ -12,7 +15,7 @@ A three-stage SystemVerilog core executes RV32I integer programs. The same binar
 
 [Core RTL](rtl/core.sv) · [Tournament predictor](rtl/tournament.sv) · [Bimodal table](rtl/predictor.sv) · [Differential checker](tb/check.py) · [All results](docs/results.md) · [XC7 mapping](docs/xc7.txt)
 
-[Edge AI SoC](edge/) · [Workload results](docs/workloads.md) · [Trained model](edge/trained/) · [CI](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions) · [Releases](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/releases)
+[Edge AI SoC](edge/) · [Workload results](docs/workloads.md) · [Trained model](edge/trained/) · [Releases](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/releases)
 
 | Verification | Details |
 |---|---|
